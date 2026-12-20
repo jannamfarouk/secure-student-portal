@@ -1,0 +1,15 @@
+<table class="grades">
+  <thead><tr><th>Semester</th><th>Course</th><th>Title</th><th>Grade</th>{% if admin %}<th></th>{% endif %}</tr></thead>
+  <tbody>
+  {% for gr in grades %}
+    <tr>
+      <td class="muted">{{ gr.semester }}</td>
+      <td><span class="course">{{ gr.course_code }}</span></td>
+      <td>{{ gr.course_name }}</td>
+      <td><span class="grade g-{{ gr.grade[0]|lower }}">{{ gr.grade }}</span></td>
+      {% if admin %}<td class="right"><form method="post" action="{{ url_for('admin.delete_grade', pk=s.id, gid=gr.id) }}" class="inline" data-confirm="Remove {{ gr.course_code }}?">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="link danger">Remove</button></form></td>{% endif %}
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="auth">
+  {% include "_auth_side.html" %}
+  <section class="auth-form">
+    <h1>Create your account</h1>
+    <p class="muted lead">Register with the Student ID issued by the registrar.</p>
+    <form method="post" novalidate>
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <div class="two">
+        <label>Student ID <input name="student_id" value="{{ form.student_id }}" placeholder="S2026001" maxlength="8" required>
+          <small>"S" followed by 7 digits</small></label>
+        <label>National ID <span class="opt">optional</span>
+          <input name="national_id" value="{{ form.national_id }}" maxlength="20" autocomplete="off">
+          <small>🔒 Stored encrypted</small></label>
+      </div>
+      <label>Full name <input name="full_name" value="{{ form.full_name }}" maxlength="100" autocomplete="name" required></label>
+      <label>Email <input type="email" name="email" value="{{ form.email }}" maxlength="254" autocomplete="email" placeholder="you@university.edu" required></label>
+      <div class="two">
+        <label>Password <input type="password" name="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+          <small>12+ characters, a letter and a digit</small></label>
+        <label>Confirm password <input type="password" name="confirm_password" maxlength="128" autocomplete="new-password" required></label>
+      </div>
+      <button class="primary block">Create account</button>
+    </form>
+    <p class="muted switch">Already registered? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+  </section>
+</div>
+{% endblock %}

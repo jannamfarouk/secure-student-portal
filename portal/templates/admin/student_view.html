@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "_macros.html" import hero %}
+{% block title %}{{ s.student_id }}{% endblock %}
+{% block content %}
+<p class="crumb"><a href="{{ url_for('admin.dashboard') }}">← All students</a></p>
+{% call hero(s, gpa) %}
+  <a class="button light" href="{{ url_for('admin.edit_student', pk=s.id) }}">✎ Edit</a>
+  <form method="post" action="{{ url_for('admin.delete_student', pk=s.id) }}" class="inline" data-confirm="Delete {{ s.student_id }} and all their grades?">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <button class="light danger">Delete</button>
+  </form>
+{% endcall %}
+<div class="layout">
+  <section class="card">
+    <h2>Details</h2>
+    <dl class="details">
+      <div><dt>Email</dt><dd>{{ s.email }}</dd></div>
+      <div><dt>Phone</dt><dd>{{ s.phone or '—' }}</dd></div>
+      <div><dt>Address</dt><dd>{{ s.address or '—' }}</dd></div>
+      <div><dt>National ID</dt>
+        <dd>{% if national_id is none %}<span class="muted">Unavailable (decryption failed — see log)</span>{% else %}<span class="mono">{{ national_id or '—' }}</span>{% endif %}
+          <span class="badge lock">🔓 decrypted for admin</span></dd></div>
+      <div><dt>Account</dt><dd>{% if s.user_id %}<span class="badge ok">● Linked</span>{% else %}<span class="badge">○ Not registered yet</span>{% endif %}</dd></div>
+    </dl>
+  </section>
+  <section class="card">
+    <h2>Grades</h2>
+    {% if grades %}{% with admin=True %}{% include "_grades_table.html" %}{% endwith %}
+    {% else %}<div class="empty">📚<p>No grades yet.</p></div>{% endif %}
+    <div class="grade-box">
+      <h3>Add or update a grade</h3>
+      <form method="post" action="{{ url_for('admin.save_grade', pk=s.id) }}" class="grade-form" novalidate>
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <input name="course_code" placeholder="CS101" maxlength="7" aria-label="Course code" required>
+        <input name="course_name" placeholder="Course title" maxlength="100" aria-label="Course title" required>
+        <select name="grade" aria-label="Grade">{% for opt in grade_options %}<option>{{ opt }}</option>{% endfor %}</select>
+        <input name="semester" placeholder="Fall 2026" maxlength="11" aria-label="Semester" required>
+        <button class="primary">Save</button>
+      </form>
+    </div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<section class="card narrow center error-card">
+  <div class="code">{{ code }}</div>
+  <h1>{{ title }}</h1>
+  <p class="muted lead">{{ message }}</p>
+  {% if incident %}<p class="incident">Reference: <code>{{ incident }}</code><br><small>Quote this if you contact support.</small></p>{% endif %}
+  <p><a class="button primary" href="{{ url_for('index') }}">Go to home page</a></p>
+</section>
+{% endblock %}

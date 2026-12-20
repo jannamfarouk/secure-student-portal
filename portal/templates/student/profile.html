@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_macros.html" import hero %}
+{% block title %}My profile{% endblock %}
+{% block content %}
+{% call hero(s, gpa) %}<a class="button light" href="{{ url_for('student.edit') }}">✎ Update info</a>{% endcall %}
+<div class="layout">
+  <section class="card">
+    <h2>Personal details</h2>
+    <dl class="details">
+      <div><dt>Email</dt><dd>{{ s.email }}</dd></div>
+      <div><dt>Phone</dt><dd>{{ s.phone or '—' }}</dd></div>
+      <div><dt>Address</dt><dd>{{ s.address or '—' }}</dd></div>
+      <div><dt>National ID</dt>
+        <dd>{% if national_id is none %}<span class="muted">Unavailable</span>{% else %}<span class="mono">{{ national_id or '—' }}</span>{% endif %}
+          <span class="badge lock">🔒 AES-256-GCM</span></dd></div>
+    </dl>
+  </section>
+  <section class="card">
+    <h2>Academic record</h2>
+    {% if grades %}{% with admin=False %}{% include "_grades_table.html" %}{% endwith %}
+    {% else %}<div class="empty">📚<p>No grades recorded yet.</p></div>{% endif %}
+  </section>
+</div>
+{% endblock %}

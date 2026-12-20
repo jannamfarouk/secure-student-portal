@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<div class="auth">
+  {% include "_auth_side.html" %}
+  <section class="auth-form">
+    <h1>Welcome back</h1>
+    <p class="muted lead">Log in to your student or administrator account.</p>
+    <form method="post" novalidate>
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <label>Email <input type="email" name="email" value="{{ email }}" maxlength="254" autocomplete="username" placeholder="you@university.edu" required></label>
+      <label>Password <input type="password" name="password" maxlength="128" autocomplete="current-password" placeholder="••••••••••••" required></label>
+      <button class="primary block">Log in</button>
+    </form>
+    <p class="muted switch">No account? <a href="{{ url_for('auth.register') }}">Register as a student</a></p>
+  </section>
+</div>
+{% endblock %}

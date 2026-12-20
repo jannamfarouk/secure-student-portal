@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "_macros.html" import initials %}
+{% block title %}Admin dashboard{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Dashboard</h1><p class="muted">Manage student records and academic information.</p></div>
+  <a class="button primary" href="{{ url_for('admin.add_student') }}">＋ Add student</a>
+</div>
+<div class="stats">
+  <div class="stat"><div class="stat-icon blue">🎓</div><div><span>{{ stats.students }}</span>Student records</div></div>
+  <div class="stat"><div class="stat-icon green">👤</div><div><span>{{ stats.accounts }}</span>Linked accounts</div></div>
+  <div class="stat"><div class="stat-icon amber">📝</div><div><span>{{ stats.grades }}</span>Grades recorded</div></div>
+</div>
+<section class="card flush">
+  <form method="get" class="search">
+    <span class="search-icon" aria-hidden="true">⌕</span>
+    <input type="search" name="q" value="{{ q }}" maxlength="100" placeholder="Search by name, Student ID, email or major">
+    <button>Search</button>
+    {% if q %}<a class="button" href="{{ url_for('admin.dashboard') }}">Clear</a>{% endif %}
+  </form>
+  {% if students %}
+  <table>
+    <thead><tr><th>Student</th><th>Student ID</th><th>Major</th><th>Account</th><th></th></tr></thead>
+    <tbody>
+    {% for s in students %}
+      <tr>
+        <td><a class="person" href="{{ url_for('admin.view_student', pk=s.id) }}"><span class="avatar sm">{{ initials(s.full_name) }}</span><span><strong>{{ s.full_name }}</strong><small>{{ s.email }}</small></span></a></td>
+        <td><span class="course">{{ s.student_id }}</span></td>
+        <td>{{ s.major or '—' }}</td>
+        <td>{% if s.has_account %}<span class="badge ok">● Active</span>{% else %}<span class="badge">○ Not registered</span>{% endif %}</td>
+        <td><div class="row-actions">
+          <a class="button sm" href="{{ url_for('admin.edit_student', pk=s.id) }}">Edit</a>
+          <form method="post" action="{{ url_for('admin.delete_student', pk=s.id) }}" class="inline" data-confirm="Delete {{ s.student_id }} and all their grades?">
+            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+            <button class="sm danger">Delete</button>
+          </form>
+        </div></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<div class="empty">🔍<p>{% if q %}No students match “{{ q }}”.{% else %}No student records yet.{% endif %}</p></div>{% endif %}
+</section>
+{% endblock %}

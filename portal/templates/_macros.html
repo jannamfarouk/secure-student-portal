@@ -1,0 +1,13 @@
+{% macro hero(s, gpa) -%}
+{% set parts = s.full_name.split(' ') %}
+<div class="hero">
+  <div class="avatar">{{ parts[0][0] }}{{ parts[-1][0] if parts|length > 1 }}</div>
+  <div class="hero-text">
+    <h1>{{ s.full_name }}</h1>
+    <div class="hero-meta"><span class="chip">{{ s.student_id }}</span>{% if s.major %}<span class="chip">{{ s.major }}</span>{% endif %}{% if gpa is not none %}<span class="chip accent">GPA {{ '%.2f'|format(gpa) }}</span>{% endif %}</div>
+  </div>
+  <div class="hero-actions">{{ caller() }}</div>
+</div>
+{%- endmacro %}
+
+{% macro initials(name) -%}{% set p = name.split(' ') %}{{ p[0][0] }}{{ p[-1][0] if p|length > 1 }}{%- endmacro %}
