@@ -47,5 +47,4 @@ python -m pytest -q      # 62 tests covering validation, errors, SQLi, crypto, a
 portal/        app factory, blueprints (auth, student, admin), security modules, templates, static
 scripts/       sqli_demo.py, seed_demo.py, generate_key.py
 tests/         pytest suite
-docs/          screenshots
 ```
