@@ -1,4 +1,7 @@
 """Development entry point: python run.py  (debug mode is always off)."""
+from dotenv import load_dotenv
+load_dotenv()
+
 from portal import create_app
 
 app = create_app()

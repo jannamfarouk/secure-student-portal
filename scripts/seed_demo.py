@@ -5,6 +5,9 @@
 Creates admin@portal.test and student accounts, all with the password
 DemoPass2026!  — for local demos only.
 """
+from dotenv import load_dotenv
+load_dotenv()
+
 import os
 import sys
 
